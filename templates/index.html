@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Price Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>🛒 Product Price Tracker</h2>
+
+<table border="1">
+<tr>
+    <th>Product</th>
+    <th>Price</th>
+</tr>
+{% for b in books %}
+<tr>
+    <td>{{ b.title }}</td>
+    <td>{{ b.price }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<canvas id="priceChart"></canvas>
+
+<script>
+    // ✅ THESE VARIABLES NOW EXIST
+    const names = {{ names | tojson }};
+    const prices = {{ prices | tojson }};
+
+    new Chart(document.getElementById("priceChart"), {
+        type: "bar",
+        data: {
+            labels: names,
+            datasets: [{
+                label: "Price",
+                data: prices
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>

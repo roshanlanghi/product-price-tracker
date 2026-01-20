@@ -1,0 +1,4 @@
+webscrapping/
+__pycache__/
+*.pyc
+.env
